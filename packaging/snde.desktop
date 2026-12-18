@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Snake Nexus Desktop Environment
+Comment=Snake Nexus desktop session
+Exec=/usr/bin/snde-session
+TryExec=/usr/bin/snde-session
+Type=Application
+DesktopNames=SNDE

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+if [[ ${XDG_SESSION_TYPE:-x11} != x11 ]]; then
+    printf 'SNDE currently needs an X11 session.\n' >&2
+    exit 1
+fi
+
+command -v openbox >/dev/null 2>&1 || {
+    printf 'SNDE needs Openbox installed as its window manager.\n' >&2
+    exit 1
+}
+
+shell=${SNDE_SHELL:-nexus-shell}
+command -v "$shell" >/dev/null 2>&1 || {
+    printf 'SNDE shell executable not found: %s\n' "$shell" >&2
+    exit 1
+}
+
+openbox --sm-disable --config-file /usr/share/snde/openbox/rc.xml &
+wm_pid=$!
+
+cleanup() {
+    kill "$wm_pid" 2>/dev/null || true
+    wait "$wm_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+if "$shell"; then
+    exit 0
+fi
+
+kill "$wm_pid" 2>/dev/null || true
+wait "$wm_pid" 2>/dev/null || true
+trap - EXIT
+
+export XDG_CURRENT_DESKTOP=XFCE
+export XDG_SESSION_DESKTOP=xfce
+exec startxfce4

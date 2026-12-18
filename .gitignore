@@ -1,0 +1,25 @@
+# Original development excludes
+build/
+*.user
+# CMake and local build outputs
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+.ninja_*
+*.o
+*.a
+*.so
+nexus-shell
+# Local settings and runtime data
+.env
+.env.*
+*.log
+*.pem
+*.key
+__pycache__/
+.venv/
+.vscode/
+.idea/

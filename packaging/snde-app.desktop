@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=SNDE Desktop Shell
+Comment=Open the Snake Nexus desktop shell
+Exec=/usr/bin/nexus-shell
+TryExec=/usr/bin/nexus-shell
+Type=Application
+Categories=System;
